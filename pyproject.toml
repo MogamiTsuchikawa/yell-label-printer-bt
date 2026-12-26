@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "yell-label-printer-bt"
+version = "0.1.0"
+description = "Print to a Yell YMP-04 label printer from a computer over Bluetooth LE"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = ["bleak", "pillow"]
+
+[project.urls]
+Repository = "https://github.com/MogamiTsuchikawa/yell-label-printer-bt"
+
+[project.scripts]
+yell-print = "yell_print:main"
+
+[dependency-groups]
+dev = ["pytest", "numpy", "scipy"]
+
+[tool.setuptools]
+py-modules = ["yell_print"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
